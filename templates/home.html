@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Library - Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Virtual Library</h1>
+            <div>
+                <button onclick="window.location.href='{{ url_for('dashboard') }}'">Dashboard</button>
+                <button onclick="toggleChat()">AI Chat</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Search Bar -->
+        <div class="search-section">
+            <form id="searchForm">
+                <input type="text" id="searchInput" placeholder="Search by title or author...">
+                <button type="submit">Search</button>
+            </form>
+        </div>
+
+        <!-- Categories -->
+        <div class="categories-section">
+            <h2>Book Categories</h2>
+            <div class="categories-grid">
+                <button class="category-btn" onclick="filterBooks('Comedy')">😄 Comedy</button>
+                <button class="category-btn" onclick="filterBooks('Horror')">👻 Horror</button>
+                <button class="category-btn" onclick="filterBooks('Fiction')">📚 Fiction</button>
+                <button class="category-btn" onclick="filterBooks('College')">🎓 College</button>
+                <button class="category-btn" onclick="filterBooks('School')">🏫 School</button>
+                <button class="category-btn" onclick="filterBooks('Educational')">📖 Educational</button>
+            </div>
+            <div id="selectedCategory"></div>
+        </div>
+
+        <div class="main-content">
+            <!-- Books List -->
+            <div class="books-section">
+                <h2>Books <span id="bookCount"></span></h2>
+                <div id="booksList"></div>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="recommendations-section">
+                <div class="recommendations-card">
+                    <h3>🤖 AI Recommendations</h3>
+                    <div id="recommendationsList"></div>
+                </div>
+
+                <div class="recommendations-card">
+                    <h3>🔥 Trending Now</h3>
+                    <div id="trendingList"></div>
+                </div>
+
+                <div class="recommendations-card">
+                    <h3>📊 Library Stats</h3>
+                    <div id="libraryStats"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Bot -->
+    <div id="chatBot" class="chat-bot hidden">
+        <div class="chat-header">
+            <h4>AI Librarian</h4>
+            <button onclick="toggleChat()">×</button>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <form id="chatForm" class="chat-input">
+            <input type="text" id="chatInput" placeholder="Ask about books...">
+            <button type="submit">Send</button>
+        </form>
+    </div>
+
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+    <script src="{{ url_for('static', filename='recommendation.js') }}"></script>
+    <script src="{{ url_for('static', filename='chat.js') }}"></script>
+</body>
+</html>
